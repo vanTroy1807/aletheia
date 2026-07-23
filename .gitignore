@@ -1,0 +1,21 @@
+# Python / Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Data files (over 100MB limit for GitHub)
+data/raw/
+data/processed/
+*.csv
+
+# IDE / OS
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+*.log

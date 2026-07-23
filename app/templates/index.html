@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Aletheia — AI-powered fake news detection. Paste an article or URL to analyze its credibility." />
+<title>Aletheia — AI Fake News Detection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Aletheia</p>
+    <h1>Aletheia</h1>
+    <p>AI-assisted fake news detection</p>
+  </header>
+
+  <main class="dossier">
+
+    <div class="mode-toggle" role="radiogroup" aria-label="Input method">
+      <label class="mode-option" id="mode-paste-label">
+        <input type="radio" name="mode" value="paste" checked />
+        <span>Paste article</span>
+      </label>
+      <label class="mode-option" id="mode-url-label">
+        <input type="radio" name="mode" value="url" />
+        <span>Paste URL</span>
+      </label>
+    </div>
+
+    <form id="predict-form" novalidate>
+
+      <!-- Article paste panel -->
+      <div class="input-panel active" id="panel-paste">
+        <div class="field">
+          <label for="title">Title</label>
+          <input type="text" id="title" name="title" placeholder="Headline of the article" autocomplete="off" maxlength="1000" />
+          <span class="char-counter" id="title-counter"></span>
+        </div>
+        <div class="field">
+          <label for="text">Article</label>
+          <textarea id="text" name="text" placeholder="Paste the article body here" maxlength="200000"></textarea>
+          <span class="char-counter" id="text-counter"></span>
+        </div>
+      </div>
+
+      <!-- URL panel -->
+      <div class="input-panel" id="panel-url">
+        <div class="field">
+          <label for="url">Article URL</label>
+          <input type="url" id="url" name="url" placeholder="https://example.com/news/article" autocomplete="off" maxlength="2048" />
+        </div>
+      </div>
+
+      <p class="field-error" id="field-error">Enter a title or paste the article text before submitting.</p>
+
+      <div class="submit-row">
+        <button type="submit" id="predict-btn">
+          <span class="btn-label" id="btn-label" data-dots="">Analyze</span>
+        </button>
+        <button type="button" class="clear-btn" id="clear-btn">Clear</button>
+      </div>
+
+      <p class="banner" id="server-error">
+        <span>&#9888;</span>
+        <span id="server-error-text">Aletheia's server is unreachable right now. Please try again shortly.</span>
+      </p>
+
+    </form>
+
+    <!-- Skeleton loading state -->
+    <section class="skeleton-result" id="skeleton-result">
+      <hr class="rule" />
+      <div class="verdict-row">
+        <div class="gauge-wrap">
+          <div class="skeleton-block skeleton-gauge"></div>
+        </div>
+        <div class="stamp-wrap">
+          <div class="skeleton-block skeleton-stamp"></div>
+          <div class="skeleton-block skeleton-sub"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="result" id="result" aria-live="polite">
+      <hr class="rule" />
+      <div class="verdict-row">
+
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 168 100" aria-hidden="true">
+            <path class="gauge-track" d="M 14 84 A 70 70 0 0 1 154 84" />
+            <line class="gauge-tick" x1="84" y1="20" x2="84" y2="30" transform="rotate(-90 84 84)" />
+            <line class="gauge-tick" x1="84" y1="20" x2="84" y2="30" transform="rotate(-45 84 84)" />
+            <line class="gauge-tick mid" x1="84" y1="14" x2="84" y2="26" />
+            <line class="gauge-tick" x1="84" y1="20" x2="84" y2="30" transform="rotate(45 84 84)" />
+            <line class="gauge-tick" x1="84" y1="20" x2="84" y2="30" transform="rotate(90 84 84)" />
+            <line class="gauge-needle gauge-needle-line" id="gauge-needle" x1="84" y1="84" x2="84" y2="24" transform="rotate(-90 84 84)" />
+            <circle class="gauge-hub" cx="84" cy="84" r="4" />
+          </svg>
+          <div class="gauge-readout">
+            <span class="gauge-value" id="gauge-value">--</span>
+            <span class="gauge-caption">Confidence</span>
+          </div>
+        </div>
+
+        <div class="stamp-wrap">
+          <div class="stamp" id="stamp">Real News</div>
+          <p class="stamp-sub" id="stamp-sub">Model confidence --</p>
+        </div>
+
+      </div>
+
+      <!-- Extracted article preview (URL mode only) -->
+      <div class="extracted-info" id="extracted-info">
+        <p class="extracted-label">Extracted article</p>
+        <p class="extracted-title" id="extracted-title"></p>
+        <p class="extracted-preview" id="extracted-preview"></p>
+      </div>
+
+    </section>
+
+    <!-- Prediction history -->
+    <section class="history" id="history">
+      <hr class="rule" />
+      <button type="button" class="history-toggle" id="history-toggle">
+        <span>Recent predictions</span>
+        <span class="history-chevron" id="history-chevron">&#9662;</span>
+      </button>
+      <ul class="history-list" id="history-list"></ul>
+    </section>
+
+  </main>
+
+  <p class="footnote">
+    Aletheia estimates the likelihood that an article resembles known fake or<br />
+    real news patterns. It is a statistical signal, not a fact-check.
+  </p>
+
+</div>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>
